@@ -36,5 +36,5 @@ class Admin(User):
 
 
 ad = Admin("Evan", "987-654-3210", "evan@example.com", "456 Oak Ave")
-ad.add_employee("Alice Smith", "555-123-4567", "alice.smith@example.com", "789 Pine Rd", 28, "Developer", 60000)
+ad.add_employee("Alice Smit", "555-123-4567", "alice.smith@example.com", "789 Pine Rd", 28, "Developer", 60000)
 ad.view_employee()
