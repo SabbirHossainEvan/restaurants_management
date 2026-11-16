@@ -60,6 +60,20 @@ class Menu:
         else:
             print("Item not found.")
 
-ad = Admin("Evan", "987-654-3210", "evan@example.com", "456 Oak Ave")
-ad.add_employee("Alice Smith", "555-123-4567", "alice.smith@example.com", "789 Pine Rd", 28, "Developer", 60000)
-ad.view_employee()
+    def show_menu(self): 
+        print("****Menu****")  
+        print("Name\t\tPrice\t\tQuantity")  
+        for item in self.items:
+            print(f"{item.name}\t\t{item.price}\t\t{item.quantity}")
+
+
+class FoodItem:
+    def __init__(self, name, price, quantity):
+        self.name = name
+        self.price = price
+        self.quantity = quantity
+
+mn = Menu()
+item1 = FoodItem("Burger", 5.99, 10)
+mn.add_menu_item(item1)
+mn.show_menu() 
