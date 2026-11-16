@@ -28,13 +28,20 @@ class Admin(User):
 
     def view_employee(self, restaurant):
         restaurant.view_employees()
-        
+
+    def add_new_item(self, restaurant, item):
+        restaurant.menu.add_menu_item(item) 
+
+    def remove_item(self, restaurant, item_name):
+        restaurant.menu.remove_item(item_name)       
          
 
 class Restaurant:
     def __init__(self, name):
         self.name = name
         self.employees = []
+        self.menu = Menu()
+
     def add_employee(self, employee):
         self.employees.append(employee)
 
