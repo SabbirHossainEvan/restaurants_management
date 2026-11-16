@@ -19,18 +19,21 @@ class Customer(User):
     def add_to_cart(self, restaurant, item_name):
         item = restaurant.menu.find_item(item_name)
         if item:
-            item.quantity = quantity
-            self.cart.add_item(item)
-            print("Item added to cart successfully.")
+            if quantity > item.quantity:
+                print("Insufficient quantity available.")
+            else:
+                item.quantity = quantity
+                self.cart.add_item(item)
+                print("Item added to cart successfully.")
         else:
-            print("Item not found in the menu.")    
+            print("Item not found in the menu.")
 
     def view_cart(self):
         print("****Cart****")
         print("Name\t\tPrice\t\tQuantity")
         for item, quantity in self.cart.items.items():
             print(f"{item.name}\t\t{item.price}\t\t{quantity}")
-            print(f"Total Price: {self.cart.total_price}")
+            print(f"Total Price: {self.cart.total_price()}")
 
 
 class Order:
@@ -138,3 +141,9 @@ admin.add_new_item(evan_res, item2)
 
 customer1 = Customer("John Doe", "john.doe@example.com", "123-456-7890", "123 Main St")
 customer1.view_menu(evan_res)
+
+item_name = input("Enter the name of the item to add to cart: ")
+quantity = int(input("Enter the quantity: "))
+
+customer1.add_to_cart(evan_res, item_name)
+customer1.view_cart()
