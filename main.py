@@ -71,7 +71,8 @@ def admin_menu():
             age = int(input("Enter the age of the employee: "))
             designation = input("Enter the designation of the employee: ")
             salary = float(input("Enter the salary of the employee: "))
-            admin.add_employee(name, phone, email, address, age, designation, salary)
+            employee = Employee(name=name, phone=phone, email=email, address=address, age=age, designation=designation, salary=salary)
+            admin.add_employee(evan_res, employee)
         elif choice == '3':
             admin.view_employee(evan_res)
         elif choice == '4':
