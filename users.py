@@ -36,26 +36,6 @@ class Customer(User):
             print(f"Total Price: {self.cart.total_price()}")
 
 
-class Order:
-    def __init__(self) -> None:
-        self.items = {}
-
-    def add_item(self, item):
-        if item in self.items:
-            self.items[item] += item.quantity
-        else:
-            self.items[item] = item.quantity
-
-    def remove_item(self, item):
-        if item in self.items:
-            del self.items[item]
-
-    def total_price(self):
-        return sum(item.price * quantity for item, quantity in self.items.items())
-
-    def clear_cart(self):
-        self.items = {}
-
 class Employee(User):
     def __init__(self, name, phone, email, address, age, designation, salary):
         super().__init__(name, phone, email, address)
@@ -81,52 +61,10 @@ class Admin(User):
         restaurant.menu.add_menu_item(item) 
 
     def remove_item(self, restaurant, item_name):
-        restaurant.menu.remove_item(item_name)       
-         
-
-class Restaurant:
-    def __init__(self, name):
-        self.name = name
-        self.employees = []
-        self.menu = Menu()
-
-    def add_employee(self, employee):
-        self.employees.append(employee)
+        restaurant.menu.remove_item(item_name)    
 
 
-class Menu:
-    def __init__(self):
-        self.items = []
 
-    def add_menu_item(self, item):
-        self.items.append(item)    
-
-    def find_item(self, item_name):
-        for item in self.items:
-            if item.name.lower() == item_name.lower():
-                return item
-        return None
-
-    def remove_item(self, item_name):
-        item = self.find_item(item_name)
-        if item:
-            self.items.remove(item)
-            print("Item removed successfully.")
-        else:
-            print("Item not found.")
-
-    def show_menu(self): 
-        print("****Menu****")  
-        print("Name\t\tPrice\t\tQuantity")  
-        for item in self.items:
-            print(f"{item.name}\t\t{item.price}\t\t{item.quantity}")
-
-
-class FoodItem:
-    def __init__(self, name, price, quantity):
-        self.name = name
-        self.price = price
-        self.quantity = quantity
 
 
 
