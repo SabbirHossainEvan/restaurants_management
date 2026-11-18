@@ -83,3 +83,21 @@ def admin_menu():
             break
         else:
             print("Invalid choice. Please try again.")
+
+
+while True:
+    print("Welcome to Evan's Diner!")
+    print("1. Customer")
+    print("2. Admin")
+    print("3. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == '1':
+        customer_menu()
+    elif choice == '2':
+        admin_menu()
+    elif choice == '3':
+        break
+    else:
+        print("Invalid choice. Please try again.")
