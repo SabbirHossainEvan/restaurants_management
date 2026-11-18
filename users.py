@@ -67,25 +67,27 @@ class Admin(User):
     def remove_item(self, restaurant, item_name):
         restaurant.menu.remove_item(item_name)    
 
+    def view_menu(self, restaurant):
+        restaurant.menu.show_menu()
 
 
 
 
 
-evan_res = Restaurant("Evan's Diner")
+# evan_res = Restaurant("Evan's Diner")
 
-mn = Menu()
-item = FoodItem("Burger", 5.99, 10)
-item2 = FoodItem("Fries", 2.99, 5)
-admin = Admin("evan", "123-456-7890", "evan@example.com", "456 Oak Ave")
-admin.add_new_item(evan_res, item)
-admin.add_new_item(evan_res, item2)
+# mn = Menu()
+# item = FoodItem("Burger", 5.99, 10)
+# item2 = FoodItem("Fries", 2.99, 5)
+# admin = Admin("evan", "123-456-7890", "evan@example.com", "456 Oak Ave")
+# admin.add_new_item(evan_res, item)
+# admin.add_new_item(evan_res, item2)
 
-customer1 = Customer("John Doe", "john.doe@example.com", "123-456-7890", "123 Main St")
-customer1.view_menu(evan_res)
+# customer1 = Customer("John Doe", "john.doe@example.com", "123-456-7890", "123 Main St")
+# customer1.view_menu(evan_res)
 
-item_name = input("Enter the name of the item to add to cart: ")
-quantity = int(input("Enter the quantity: "))
+# item_name = input("Enter the name of the item to add to cart: ")
+# quantity = int(input("Enter the quantity: "))
 
-customer1.add_to_cart(evan_res, item_name)
-customer1.view_cart()
+# customer1.add_to_cart(evan_res, item_name)
+# customer1.view_cart()
