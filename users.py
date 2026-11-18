@@ -1,4 +1,5 @@
 from abc import ABC
+from orders import Order
 
 class User(ABC):
     def __init__(self, name, phone, email, address):
@@ -35,6 +36,9 @@ class Customer(User):
             print(f"{item.name}\t\t{item.price}\t\t{quantity}")
             print(f"Total Price: {self.cart.total_price()}")
 
+    def pay_bill(self):
+        print(f"Total{self.cart.total_price()} paid successfully.")
+        self.cart.clear_cart()
 
 class Employee(User):
     def __init__(self, name, phone, email, address, age, designation, salary):
